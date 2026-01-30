@@ -1,0 +1,32 @@
+================================================================================
+RESUMO PARA PDI / FEED — IMERSÃO EM PYTHON (ALURA)
+================================================================================
+
+O QUE FOI ESTUDADO
+------------------
+Curso: Imersão em Python (Alura)
+Conteúdo: Python para análise de dados, limpeza de dados e dashboards.
+
+CONCEITOS E FERRAMENTAS
+-----------------------
+• Python básico: variáveis, input/print, f-strings, condicionais (if/else).
+• Pandas: leitura de CSV, DataFrames, renomear colunas, explorar dados
+  (head, info, describe, value_counts), limpeza (dropna, fillna, astype).
+• Tratamento de nulos: preenchimento com média, mediana, texto fixo e
+  propagação (ffill/bfill).
+• Visualização: Matplotlib, Seaborn e Plotly (barras, histograma, pizza,
+  boxplot, mapas).
+• Streamlit: criação de dashboard web com filtros, KPIs e gráficos
+  interativos (incluindo mapa mundial por país).
+
+RESULTADO PRÁTICO
+-----------------
+Projeto de dashboard de salários na área de dados: página web com filtros
+(ano, senioridade, contrato, tamanho da empresa), métricas (média, máximo,
+total de registros, cargo mais frequente) e gráficos (top cargos, distribuição
+de salários, tipos de trabalho, mapa por país). Desenvolvido com Python,
+Pandas, Plotly e Streamlit.
+
+================================================================================
+Versão resumida para uso no feed/PDI da empresa
+================================================================================

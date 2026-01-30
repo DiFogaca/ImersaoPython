@@ -1,0 +1,209 @@
+================================================================================
+RESUMO DO ESTUDO — IMERSÃO EM PYTHON (ALURA)
+================================================================================
+
+VISÃO GERAL DA ESTRUTURA
+------------------------
+- Masterclass: fundamentos de Python
+- Aula 01: Pandas (dados e análise)
+- Aula 02: Print e manipulação de dados
+- Aula 03: Matplotlib / gráficos
+- Aula 04: Streamlit (dashboard web)
+
+Arquivos principais: masterclass.py, aula_01.py, aula_02.py, cidades.py,
+temperaturas.py, graficos.py, Aula04/app.py, requirements.txt e dados em src/db/.
+
+
+================================================================================
+MASTERCLASS — CONCEITOS INICIAIS
+================================================================================
+Arquivo: src/Aulas/masterclass.py
+
+- Variáveis: nome = ..., idade = ... (convenção snake_case).
+- Entrada/saída: input() para ler do usuário e print() para exibir.
+- f-string: f'Olá, {nome}! Você tem {idade} anos.' para interpolar variáveis.
+- Condicionais: if/else e operadores lógicos (and, >=, <=).
+- Exemplo de regra: “pode dirigir” se idade entre 18 e 75.
+
+
+================================================================================
+AULA 01 — PALAVRA: PANDAS
+================================================================================
+Arquivo: src/Aulas/aula01/aula_01.py
+
+BIBLIOTECAS
+- pandas (pd): tabelas (DataFrames) e leitura de CSV.
+- numpy (np): números e valores nulos (np.nan).
+- matplotlib (plt) e seaborn (sns): gráficos estáticos.
+- plotly (px, go, make_subplots): gráficos interativos.
+
+LEITURA E ESTRUTURA DOS DADOS
+- pd.read_csv(url): carrega CSV direto da web (dataset de salários em TI).
+- DataFrame: linhas e colunas; df.shape, df.shape[0] (linhas), df.shape[1] (colunas).
+
+RENOMEAÇÃO E TRADUÇÃO
+- df.rename(columns=dicionário, inplace=True): renomear colunas (inglês → português).
+- df['coluna'].replace(dicionário): trocar códigos por textos (nível de experiência,
+  tipo de contrato, remoto/presencial/híbrido).
+- df['coluna'].astype(int): garantir tipo numérico antes de replace quando as chaves
+  são números.
+
+EXPLORAÇÃO DOS DADOS
+- df.head(): primeiras linhas.
+- df.info(): tipos e não-nulos.
+- df.describe(): estatísticas (média, min, max, quartis).
+- df.isnull(), df.isnull().sum(): onde há nulos e quantos por coluna.
+- df['coluna'].unique(): valores distintos.
+- df['coluna'].value_counts(): contagem por categoria.
+- Filtro de linhas com nulos: df[df.isnull().any(axis=1)].
+
+LIMPEZA
+- df_limpo = df.dropna().copy(): remove linhas com NaN e evita avisos ao alterar.
+- Ajuste de tipo: df_limpo['ano'] = df_limpo['ano'].astype(int).
+
+VISUALIZAÇÃO (COMENTADA NO CÓDIGO — MATPLOTLIB/SEABORN)
+- Tema: sns.set_theme(style="darkgrid", palette="husl").
+- plt.rcParams: fonte, tamanhos.
+- fig, axes = plt.subplots(3, 3, figsize=...): grade 3x3.
+- Gráficos: barras, sns.barplot, sns.histplot, sns.boxplot, pizza (axes.pie).
+- Agrupamento: df.groupby('coluna')['usd'].mean(), sort_values, nlargest(10).
+
+DASHBOARD PLOTLY (ATIVO NO SCRIPT)
+- make_subplots(rows=3, cols=3, specs=...): layout 3x3 com tipos (bar, pie,
+  histogram, box).
+- go.Bar, go.Pie, go.Histogram, go.Box: tipos de gráfico.
+- Tema escuro: paper_bgcolor, plot_bgcolor, cores de fonte e grid.
+- Conteúdo: distribuição de senioridade, salário por nível, tipo de trabalho (pie),
+  top 10 cargos, histograma de salários, boxplots, salário por residência
+  (Data Scientist).
+
+Conceitos importantes: DataFrame, limpeza (dropna, astype), agregações
+(groupby, mean, nlargest), renomear e traduzir colunas, gráficos em grid
+com Matplotlib/Seaborn e Plotly.
+
+
+================================================================================
+AULA 02 — PALAVRA: PRINT
+================================================================================
+Arquivos: aula_02.py, cidades.py, temperaturas.py
+
+Foco em preencher valores ausentes e entender diferenças entre estratégias,
+usando print para inspecionar resultados.
+
+aula_02.py — Preenchimento numérico (média e mediana)
+- pd.DataFrame({...}): criar tabela à mão (nomes e salários).
+- np.nan: valor ausente.
+- fillna com média: df['salario'].fillna(df['salario'].mean().round(2))
+  — sensível a outliers.
+- fillna com mediana: df['salario'].fillna(df['salario'].median())
+  — mais robusta.
+- Criação de colunas novas para comparar as duas estratégias.
+
+cidades.py — Preenchimento categórico
+- Mesma ideia de DataFrame com np.nan em texto (cidade).
+- fillna('Não Informado'): substituir nulos por texto fixo.
+
+temperaturas.py — Preenchimento por propagação
+- ffill(): forward fill — preenche com o último valor válido anterior.
+- bfill(): backward fill — preenche com o próximo valor válido posterior.
+- Útil para séries temporais (ex.: temperatura por dia).
+
+Conceitos: NaN, fillna (valor fixo, média, mediana, ffill, bfill), DataFrame
+manual, print para conferir cada passo.
+
+
+================================================================================
+AULA 03 — PALAVRA: MATPLOTLIB
+================================================================================
+Arquivo: src/Aulas/aula03/graficos.py
+
+- Reaproveita o fluxo da Aula 01: ler CSV, dropna(), astype(int) no ano.
+- Mostra uso mínimo de pandas para preparar dados antes de plotar (o “pesado”
+  dos gráficos está na Aula 01, em aula_01.py).
+- Reforça: dados limpos → Matplotlib/Plotly para visualização.
+
+
+================================================================================
+AULA 04 — DASHBOARD WEB COM STREAMLIT
+================================================================================
+Arquivos: Aula04/app.py, Aula04/requirements.txt
+
+DEPENDÊNCIAS (requirements.txt)
+- pandas, streamlit, plotly.
+
+ESTRUTURA DO app.py
+
+1) Configuração da página
+   st.set_page_config(page_title=..., page_icon=..., layout="wide").
+
+2) Dados
+   pd.read_csv(url) — dataset já tratado (dados-imersao-final.csv).
+
+3) Barra lateral (filtros)
+   st.sidebar.header("Filtros").
+   st.sidebar.multiselect() para: ano, senioridade, tipo de contrato,
+   tamanho da empresa.
+
+4) Filtragem do DataFrame
+   df[ (df['ano'].isin(...)) & (df['senioridade'].isin(...)) & ... ]
+   — combinação de condições com &.
+
+5) Conteúdo principal
+   st.title(), st.markdown(), st.subheader().
+   KPIs: st.metric() — salário médio, máximo, total de registros, cargo mais
+   frequente (mode()[0]).
+   st.columns(4) para organizar as métricas em colunas.
+
+6) Gráficos Plotly integrados ao Streamlit
+   px.bar(): top 10 cargos por salário médio (barras horizontais).
+   px.histogram(): distribuição de salários.
+   px.pie(): proporção remoto/híbrido/presencial.
+   px.choropleth(): mapa mundial por país (salário médio de Data Scientist
+   por residencia_iso3).
+   st.plotly_chart(grafico, use_container_width=True) dentro de st.columns(2).
+
+7) Tabela
+   st.dataframe(df_filtrado): dados detalhados após filtros.
+
+8) Tratamento de vazio
+   if not df_filtrado.empty antes de métricas e gráficos; st.warning()
+   quando não há dados.
+
+Conceitos: Streamlit (página, sidebar, filtros, métricas, colunas), Plotly
+(bar, histogram, pie, choropleth), filtros com .isin(), KPIs e layout
+responsivo.
+
+
+================================================================================
+OUTROS ARQUIVOS
+================================================================================
+- src/main.py: vazio (ponto de entrada futuro).
+- src/db/data.csv: vazio no projeto (os dados usados vêm das URLs nos scripts).
+- src/docs/ImersãoPython.txt: índice da imersão (duração das aulas, “palavra”
+  de cada uma).
+
+
+================================================================================
+PROGRESSÃO DO ESTUDO (RESUMO)
+================================================================================
+
+Etapa        | Conceitos principais
+-------------|----------------------------------------------------------
+Masterclass  | Variáveis, input/print, f-strings, if/else, snake_case.
+Aula 01      | Pandas (DataFrame, CSV, rename, replace, dropna, groupby),
+             | exploração (info, describe, value_counts), gráficos
+             | (Matplotlib, Seaborn, Plotly em grid).
+Aula 02      | fillna com média, mediana, texto fixo, ffill/bfill;
+             | criação de DataFrames.
+Aula 03      | Uso de dados limpos para gráficos (Matplotlib no contexto).
+Aula 04      | Streamlit (página, filtros, KPIs, colunas), Plotly (bar,
+             | histogram, pie, choropleth), filtros com .isin(), dashboard
+             | completo.
+
+No conjunto: de entrada/saída e condicionais até análise de dados com Pandas,
+limpeza e preenchimento de nulos, visualização (estática e interativa) e
+dashboard web com filtros e mapas.
+
+================================================================================
+Fim do resumo completo — Imersão em Python
+================================================================================
