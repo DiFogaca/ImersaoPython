@@ -8,7 +8,7 @@ Python prefere usar o modelo snake_case, segundo convenção.
 Aula 01 - 57 Minutos - Palavra é "Pandas"
 Aula 02 - 55 Minutos - Palavra é "Print"
 Aula 03 - 65 Minutos - Palavra é "MATPLOTLIB"
-Aula 04 - 62 Minutos - Palavra é ""
+Aula 04 - 62 Minutos - Palavra é "ALURA"
 
 
 Lives
